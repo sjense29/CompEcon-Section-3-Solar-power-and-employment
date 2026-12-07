@@ -1,0 +1,19 @@
+# Professor's original examples are local reference material.
+/references/
+.DS_Store
+
+# Local dependencies and disposable build/inspection files.
+/.r-library/
+/slides/build/
+/slides/preview/
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+.Rhistory
+.RData

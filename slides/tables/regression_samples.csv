@@ -1,0 +1,15 @@
+"model","group","outcome","solar","input_rows","complete_rows","estimation_rows","removed_fixed_effect_rows","county_clusters"
+"baseline__total_employment__installations","baseline","total_employment","installations",7835,7834,7704,130,919
+"population__total_employment__installations","population","total_employment","installations",7835,7551,7422,129,881
+"baseline__construction_employment__installations","baseline","construction_employment","installations",7835,7612,7484,128,888
+"population__construction_employment__installations","population","construction_employment","installations",7835,7386,7261,125,859
+"baseline__electrical_employment__installations","baseline","electrical_employment","installations",7835,5071,4952,119,667
+"population__electrical_employment__installations","population","electrical_employment","installations",7835,4927,4810,117,643
+"baseline__total_employment__total_capacity_mw","baseline","total_employment","total_capacity_mw",7835,7834,7704,130,919
+"population__total_employment__total_capacity_mw","population","total_employment","total_capacity_mw",7835,7551,7422,129,881
+"baseline__construction_employment__total_capacity_mw","baseline","construction_employment","total_capacity_mw",7835,7612,7484,128,888
+"population__construction_employment__total_capacity_mw","population","construction_employment","total_capacity_mw",7835,7386,7261,125,859
+"baseline__electrical_employment__total_capacity_mw","baseline","electrical_employment","total_capacity_mw",7835,5071,4952,119,667
+"population__electrical_employment__total_capacity_mw","population","electrical_employment","total_capacity_mw",7835,4927,4810,117,643
+"placebo__nursing_employment__installations","placebo","nursing_employment","installations",7835,5521,5391,130,670
+"placebo__nursing_employment__total_capacity_mw","placebo","nursing_employment","total_capacity_mw",7835,5521,5391,130,670

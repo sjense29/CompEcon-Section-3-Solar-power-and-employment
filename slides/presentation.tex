@@ -1,0 +1,414 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+
+% Based on manab-prakash/template_project, commit 183554e375509ed8ce5072daac1edd29dd873318.
+% Match references/slide.pdf: Computer Modern Sans, navy headings, white space,
+% booktabs tables, simple equations, and a separately numbered backup section.
+\usetheme{Boadilla}
+\usecolortheme{default}
+\usepackage{amsmath,booktabs,graphicx,array}
+\definecolor{academicnavy}{HTML}{1F3A5F}
+\definecolor{academicgray}{HTML}{6B7280}
+\definecolor{academicred}{HTML}{C0392B}
+\definecolor{academicpale}{HTML}{EDF2F7}
+\setbeamercolor{structure}{fg=academicnavy}
+\setbeamercolor{title}{fg=academicnavy}
+\setbeamercolor{frametitle}{fg=academicnavy}
+\setbeamercolor{alerted text}{fg=academicred}
+\setbeamercolor{block title}{fg=white,bg=academicnavy}
+\setbeamercolor{block body}{fg=black,bg=academicpale}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamertemplate{headline}{}
+\setbeamerfont{frametitle}{size=\fontsize{12}{14}\selectfont,series=\bfseries}
+\setbeamerfont{title}{size=\Large,series=\mdseries}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{frametitle}{\vspace{2mm}\hspace{-5mm}\insertframetitle\par\vspace{1mm}}
+\setbeamertemplate{footline}{\hfill\textcolor{academicgray}{\scriptsize\insertframenumber/16}\hspace{3mm}\vspace{2mm}}
+\setbeameroption{hide notes}
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+\newcommand{\source}[1]{\par\vspace{2mm}{\scriptsize\color{academicgray}#1\par}}
+\newcommand{\regnote}{\source{Separate unweighted regressions. County and year FE. County-clustered SE in parentheses.\newline
+    $^{***}p<.01$, $^{**}p<.05$, $^{*}p<.10$. $N$ is the estimation sample after missing values and singleton removal.}}
+\newcommand{\fullregnote}{\source{County and year FE. County-clustered SE in parentheses. $^{***}p<.01$, $^{**}p<.05$, $^{*}p<.10$.\newline
+    Installation coefficients are per one installation. Dashes mark excluded regressors.}}
+\input{tables/sample_macros.tex}
+
+\title{Solar Installations, Employment\texorpdfstring{\\}{ }and County Tax Revenue}
+\subtitle{County-level evidence, 2010--2023}
+\author{Computational Economics Group Project}
+\institute{University of Wyoming}
+\date{December 7, 2026\par\smallskip\footnotesize Draft: tax-revenue analysis pending}
+
+\begin{document}
+
+% Main 1. Talk time: 20 seconds
+\begin{frame}[plain]
+  \titlepage
+  \note{Time: 20 seconds. We ask whether local solar activity moves with employment and county tax revenue. The employment estimates reproduce our existing specifications. The tax-revenue component is unfinished. Do not describe the employment coefficients as jobs created.}
+\end{frame}
+
+% Main 2. Talk time: 25 seconds
+\begin{frame}{Outline}
+  \tableofcontents[hideallsubsections]
+  \note{Time: 25 seconds. Begin with the economic question, show exactly which counties and years are represented, explain the comparison behind fixed effects, and discuss the results and their limits. The backup slides support the ten-minute Q\&A.}
+\end{frame}
+
+\section{Economic motivation}
+% Main 3. Talk time: 115 seconds
+\begin{frame}{The question}
+  \begin{center}
+    \large\color{academicnavy}Do counties with more solar installations experience\\higher employment and greater tax revenue?
+  \end{center}
+  \vspace{3mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \textbf{Employment channel}
+      \begin{itemize}
+        \item Installation activity may raise demand for construction and electrical work.
+        \item Local hiring depends on where contractors and workers are based.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \textbf{Fiscal channel}
+      \begin{itemize}
+        \item Investment could expand the taxable base or local spending.
+        \item Exemptions, agreements, and public costs may change the net benefit.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \source{Economic mechanisms to investigate. These are hypotheses, not measured fiscal or hiring effects.}
+  \note{Time: 115 seconds. A county may install more solar during a broader building boom. That boom can raise construction jobs even if solar itself creates few local jobs. Conversely, contractors may travel from another county, so the installation location and measured workplace employment can differ. The tax channel is a separate question and will need a clearly defined county-government outcome.}
+\end{frame}
+
+\section{Data and descriptive evidence}
+% Main 4. Talk time: 80 seconds
+\begin{frame}{Data sources and measurement}
+  \small
+  \begin{tabular}{p{.22\textwidth}p{.68\textwidth}}
+    \toprule
+    Source & Measure used in the project \\
+    \midrule
+    Berkeley Lab & Recorded PV installations and DC capacity, aggregated from ZIP codes to county-year observations. \\[5pt]
+    BLS QCEW & Annual average total employment, private construction (NAICS 23), and private electrical contractors (23821). \\[5pt]
+    BEA CAINC1 & County population, line 2, measured in persons. \\[5pt]
+    BLS QCEW & Private nursing and residential care employment (NAICS 623), used as a placebo outcome. \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3mm}
+  \normalsize County FIPS and year link the sources. Tax-revenue data are pending.
+  \source{Sources documented in the original project script. Berkeley Lab source edition is not recorded in the repository.}
+  \note{Time: 80 seconds. Total employment includes all ownership types. The industry outcomes are private-sector employment. Electrical contractors cover an industry rather than electrician occupations or solar-specific jobs. The original solar input is absent, so its release and full coverage need confirmation. Sources: https://emp.lbl.gov/tracking-the-sun ; https://www.bls.gov/cew/overview.htm ; https://www.bea.gov/data/income-saving/personal-income-by-county .}
+\end{frame}
+
+% Main 5. Talk time: 60 seconds
+\begin{frame}{Which counties enter the sample?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \textbf{Observed sample}
+      \begin{itemize}
+        \item \SampleRows\ county-year observations.
+        \item \SampleCounties\ counties or county equivalents.
+        \item \SampleStates\ states plus Washington, DC.
+        \item 2010--2023, with unique county-year identifiers.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      \textbf{Coverage limits}
+      \begin{itemize}
+        \item Only \BalancedCounties\ counties appear in all 14 years.
+        \item Every recorded county-year has positive solar installations.
+        \item Missing solar county-years remain unobserved.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{5mm}
+  \alert{The analysis describes observed solar county-years, with incomplete national coverage.}
+  \source{Source: supplied merged county panel. Employment samples also vary with missing outcomes and population.}
+  \note{Time: 60 seconds. Do not call this a balanced national panel or assume that a missing observation means no solar. The merge starts from the solar panel and attaches employment. Counties can enter or leave as solar records appear or disappear. The original crosswalk maps ZIP-state records to a single county match, so geographic assignment is also a measurement limitation.}
+\end{frame}
+
+% Main 6. Talk time: 80 seconds
+\begin{frame}{Descriptive statistics}
+  \begin{center}
+    \small\setlength{\tabcolsep}{5pt}
+    \input{tables/descriptive_statistics.tex}
+  \end{center}
+  \vspace{2mm}
+  \begin{itemize}
+    \item Installation activity and county size are highly skewed.
+    \item Each row uses its available observations, so denominators differ.
+  \end{itemize}
+  \source{Source: supplied county panel, 2010--2023. Employment is annual average jobs, population is persons. SD is the sample standard deviation.}
+  \note{Time: 80 seconds. Compare the mean and median before discussing regressions. A few large counties have much more solar and employment. This is why a coefficient in levels can reflect scale and influential observations. These are pooled county-year summaries, not averages of county means. No winsorization, imputation, or new filtering has been applied.}
+\end{frame}
+
+% Main 7. Talk time: 85 seconds
+\begin{frame}{Solar installation trends}
+  \includegraphics[width=\textwidth]{figures/solar_trends.pdf}
+  \source{Source: supplied panel, 2010--2023. Solid: all observed county-years. Dashed: the same \BalancedCounties\ counties in every year. Annual flows, not cumulative stocks or national totals.}
+  \note{Time: 85 seconds. Both series rise over the period, though installations dip in 2017. The two panels measure different things: one counts systems and the other sums their nameplate capacity. The balanced subset reduces changes in county composition but is selected for continuous observation. It is a descriptive comparison and does not repair selection or identify a causal effect.}
+\end{frame}
+
+\section{Empirical approach}
+% Main 8. Talk time: 120 seconds
+\begin{frame}{Regression specification}
+  \begin{equation*}
+    Y_{ct}=\beta S_{ct}+\gamma\,\mathrm{Population}_{ct}
+       +\alpha_c+\lambda_t+\varepsilon_{ct}
+  \end{equation*}
+  \vspace{2mm}
+  \begin{itemize}
+    \item $Y_{ct}$: total, construction, or electrical-contractor employment.
+    \item $S_{ct}$: annual installations \emph{or} capacity added in MW DC, in separate models.
+    \item Baseline omits population. The controlled models include it.
+    \item $\alpha_c$: county fixed effects. $\lambda_t$: year fixed effects.
+  \end{itemize}
+  \vspace{2mm}
+  Unweighted OLS in levels, with standard errors clustered by county.
+  \source{Original specifications: project script Parts 4 and 7. Main tables report jobs per 100 installations or per 1 MW added.}
+  \note{Time: 120 seconds. The installation regressor counts new systems in that year. Capacity is the sum of those systems' DC nameplate capacity. These are flows, not cumulative operating capacity. There are six baseline models and six population-controlled models. A coefficient compares annual employment levels after removing fixed effects, rather than estimating a growth rate or employment percentage. Clustering allows errors to be correlated over time within a county.}
+\end{frame}
+
+% Main 9. Talk time: 115 seconds
+\begin{frame}{What do two-way fixed effects remove?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \textbf{County effects, $\alpha_c$}
+      \begin{itemize}
+        \item Absorb each county's stable employment level and fixed characteristics.
+        \item Examples: geography and persistent differences in economic structure.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \textbf{Year effects, $\lambda_t$}
+      \begin{itemize}
+        \item Absorb shocks shared by counties in a given year.
+        \item Examples: common business-cycle movements and national changes.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{5mm}
+  \begin{block}{The remaining comparison}
+    Does employment move with solar activity within a county, after accounting for common year effects and included controls?
+  \end{block}
+  \source{County-specific changes, such as a local housing boom, can still confound the comparison.}
+  \note{Time: 115 seconds. Imagine two counties in the same year, with different histories of solar growth. County effects remove persistent level differences. Year effects remove the common component of that year's employment movement. The coefficient uses residual variation after both sets of indicators are absorbed. In an unbalanced panel, simple one-pass double demeaning is not generally exact. Two-way fixed effects alone do not establish a treatment-control design or exogenous assignment.}
+\end{frame}
+
+\section{Employment results and fiscal work}
+% Main 10. Talk time: 100 seconds
+\begin{frame}{Baseline employment results}
+  \begin{center}\small\input{tables/baseline_main.tex}\end{center}
+  \vspace{1mm}
+  Positive associations appear for all three employment measures.
+  \regnote
+  \note{Time: 100 seconds. Read each exposure column as a different regression. The installation coefficients are multiplied by 100 for readability, with standard errors scaled by the same amount. The employment categories overlap, so do not add their coefficients. Large associations are not a labor requirement per system. Solar adoption and wider local expansion can move together. These estimates are reproduced from the supplied final dataset with the original specification.}
+\end{frame}
+
+% Main 11. Talk time: 100 seconds
+\begin{frame}{Population-controlled results}
+  \begin{center}\small\input{tables/population_main.tex}\end{center}
+  \vspace{1mm}
+  Estimates are smaller, but adding population also changes the sample.
+  \regnote
+  \note{Time: 100 seconds. Population addresses changes in county scale and the associations remain positive. The baseline and controlled estimates do not use identical rows because population is missing for some observations. We therefore cannot attribute the entire decline to the control itself. A same-sample baseline comparison remains a proposed robustness check. Population may also respond to local economic activity, so adding it is not automatically a solution to endogeneity.}
+\end{frame}
+
+% Main 12. Talk time: 90 seconds
+\begin{frame}{Nursing placebo test}
+  \begin{center}\small\input{tables/placebo_main.tex}\end{center}
+  \vspace{4mm}
+  \begin{itemize}
+    \item Nursing and residential care have a less direct link to solar installation work.
+    \item Both estimates are positive and significant at the 5\% level.
+    \item Shared local growth or omitted factors may explain part of the employment pattern.
+  \end{itemize}
+  \regnote
+  \note{Time: 90 seconds. These two models include population and the same fixed effects. The result does not support a clean zero placebo. Nursing could respond indirectly to economic or demographic changes, so it is an imperfect negative control. A positive coefficient does not prove that every employment association is spurious, but it weakens an interpretation specific to solar hiring. Do not call this a successful placebo test.}
+\end{frame}
+
+% Main 13. Talk time: 50 seconds
+\begin{frame}{County tax revenue results}
+  \begin{center}
+    \large\color{academicred}Results pending
+  \end{center}
+  \vspace{3mm}
+  \begin{center}
+    \begin{tabular}{ll}
+      \toprule
+      Required component & Current status \\
+      \midrule
+      County tax-revenue dataset & Not yet supplied \\
+      Revenue definition and units & To be confirmed \\
+      County-year merge and sample & Pending \\
+      Regression estimates and uncertainty & Pending \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \source{The current dataset and original R script contain no tax-revenue variable or fiscal regression.}
+  \note{Time: 50 seconds. This is an explicit placeholder. No coefficient or direction has been assumed. Before estimation, specify whether the outcome is county-government property tax or a broader tax measure, whether it uses calendar or fiscal years, and how dollar values will be made comparable. Employment data cannot stand in for county tax receipts.}
+\end{frame}
+
+\section{Limitations and conclusions}
+% Main 14. Talk time: 80 seconds
+\begin{frame}{Identification problems and limitations}
+  \begin{itemize}
+    \item \textbf{Endogeneity:} local growth can increase both solar adoption and employment.
+    \item \textbf{Omitted changes:} housing, income, policy, or energy prices may vary within counties.
+    \item \textbf{Selection:} incomplete solar coverage and missing employment change the sample.
+    \item \textbf{Measurement:} ZIP-to-county assignment and broad industry outcomes blur local solar hiring.
+    \item \textbf{Timing and spillovers:} annual contemporaneous models may miss construction timing and work across county lines.
+  \end{itemize}
+  \vspace{3mm}
+  \alert{Fixed effects and a population control do not resolve these problems.}
+  \note{Time: 80 seconds. Keep the interpretation proportional to the design. No instrument, event study, lag structure, state-by-year effects, or county trends are implemented in the original script. The level regressions may also be sensitive to large counties and heavily represented states. With incomplete coverage, filling every absent solar record with zero would create unsupported observations.}
+\end{frame}
+
+% Main 15. Talk time: 60 seconds
+\begin{frame}{Conclusions}
+  \begin{enumerate}
+    \item Solar activity is positively associated with employment in the observed county panel.
+    \item Population-controlled estimates are smaller, with different estimation samples.
+    \item The positive nursing placebo limits a solar-specific interpretation.
+    \item The effect on county tax revenue remains an open question.
+  \end{enumerate}
+  \vspace{5mm}
+  \textbf{Next:} confirm source coverage, compare models on the same sample, and finish the fiscal data work.
+  \note{Time: 60 seconds. Our current contribution is a reproducible descriptive and fixed-effects analysis. It does not establish a causal employment multiplier or a fiscal return to subsidizing solar. The strongest next step is to understand where identification could come from, after confirming the underlying sample.}
+\end{frame}
+
+% Main 16. Talk time: 20 seconds
+\begin{frame}{References}
+  \small
+  \begin{itemize}
+    \item Lawrence Berkeley National Laboratory. \href{https://emp.lbl.gov/tracking-the-sun}{\emph{Tracking the Sun / U.S. Distributed Solar and Storage Data}}. Source edition in project input remains unconfirmed.
+    \item U.S. Bureau of Labor Statistics. \href{https://www.bls.gov/cew/overview.htm}{\emph{Quarterly Census of Employment and Wages}}. Annual county and industry files, 2010--2023.
+    \item U.S. Bureau of Economic Analysis. \href{https://www.bea.gov/data/income-saving/personal-income-by-county}{\emph{CAINC1: County Personal Income Summary}}. Population, line 2.
+    \item Berg\'e, L., and K. Butts. \href{https://lrberge.github.io/fixest/articles/standard_errors.html}{\emph{On Standard Errors}}, \texttt{fixest} documentation.
+    \item Project team's supplied county panel and original analysis script. Presentation estimates reproduce Parts 4, 7, and 9.
+  \end{itemize}
+  \source{Web documentation checked December 7, 2026. Documentation dates do not identify the vintage of the supplied data.}
+  \note{Time: 20 seconds. These are the data and methods references used in the talk. The links describe the sources; the numerical exhibits use the supplied dataset rather than a new download. Proceed to questions, with additional details in the appendix.}
+\end{frame}
+
+\appendix
+\setcounter{framenumber}{0}
+\setbeamertemplate{footline}{\hfill\textcolor{academicgray}{\scriptsize A\insertframenumber/11}\hspace{3mm}\vspace{2mm}}
+
+\begin{frame}{Backup for Q\&A}
+  \begin{center}\large Questions and discussion\end{center}
+  \vspace{4mm}
+  \begin{tabular}{ll}
+    A2 & Missing data and estimation samples \\[3pt]
+    A3--A4 & County coverage and geographic concentration \\[3pt]
+    A5--A7 & Full employment regression tables \\[3pt]
+    A8 & Coefficient comparison with 95\% intervals \\[3pt]
+    A9 & Placebo interpretation and proposed checks \\[3pt]
+    A10 & Fiscal analysis still to complete \\[3pt]
+    A11 & Construction, reproducibility, and source limits
+  \end{tabular}
+  \note{Q\&A: allow ten minutes. Choose the relevant backup slide rather than presenting every appendix in sequence.}
+\end{frame}
+
+\begin{frame}{Backup: missing data and estimation samples}
+  \begin{center}\small\input{tables/missingness.tex}\end{center}
+  \vspace{3mm}
+  \begin{itemize}
+    \item Missing outcomes and controls are omitted model by model.
+    \item \texttt{fixest} also removes singleton fixed-effect groups.
+    \item Main regression tables report the actual $N$ and county clusters.
+  \end{itemize}
+  \source{Source: supplied panel, denominator \SampleRows\ county-years for each missingness percentage. No missing value is replaced with zero.}
+  \note{Electrical employment is missing for about 35 percent of the panel, and nursing for about 27 percent. Those are missing observations, not known zeros. The original script filters disclosed BLS records. Missingness in the merged panel can also result from unmatched or unavailable records, so we cannot attribute every missing cell to disclosure suppression. Full attrition counts are exported by the regression script.}
+\end{frame}
+
+\begin{frame}{Backup: county coverage}
+  \includegraphics[width=\textwidth]{figures/sample_coverage.pdf}
+  \source{Source: supplied county panel, 2010--2023. Annual coverage ranges from \MinAnnualCounties\ to \MaxAnnualCounties\ counties. Only \BalancedCounties\ counties appear in all 14 years.}
+  \note{An observation requires a recorded solar installation. The amount of missing coverage varies by year. The balanced subset is selected for continuous observation and does not automatically solve this problem.}
+\end{frame}
+
+\begin{frame}{Backup: geographic concentration}
+  \begin{center}\includegraphics[width=.88\textwidth]{figures/state_installations.pdf}\end{center}
+  \small California accounts for \CaliforniaShare\% of recorded installations.
+  \source{Source: supplied county panel, 2010--2023. California's share uses installation counts, not capacity or county counts.}
+  \note{Geographic concentration is a descriptive property of the supplied sample. It does not identify regression leverage by itself. A leave-one-state-out check, especially excluding California, is proposed but not estimated here. The original input and coverage documentation are needed before making national claims.}
+\end{frame}
+
+\begin{frame}{Backup: total employment}
+  \begin{center}\small\setlength{\tabcolsep}{4pt}\input{tables/full_total_employment.tex}\end{center}
+  \fullregnote
+  \note{These four columns reproduce the original total-employment models. High overall R-squared largely reflects the county and year effects; within R-squared describes fit after the fixed effects are removed. A high R-squared does not establish causality.}
+\end{frame}
+
+\begin{frame}{Backup: construction employment}
+  \begin{center}\small\setlength{\tabcolsep}{4pt}\input{tables/full_construction_employment.tex}\end{center}
+  \fullregnote
+  \note{Construction employment covers much more than solar work. A local housing expansion is an example of a time-varying omitted factor that could affect both sides of this regression.}
+\end{frame}
+
+\begin{frame}{Backup: electrical-contractor employment}
+  \begin{center}\small\setlength{\tabcolsep}{4pt}\input{tables/full_electrical_employment.tex}\end{center}
+  \fullregnote
+  \note{This outcome is closer to installation work than total employment, but it still includes non-solar electrical work and uses a smaller sample. The estimates do not count electricians or identify jobs held by county residents.}
+\end{frame}
+
+\begin{frame}{Backup: comparing estimates and uncertainty}
+  \includegraphics[width=\textwidth]{figures/coefficient_comparison.pdf}
+  \source{Points are OLS estimates and lines are 95\% confidence intervals using county-clustered standard errors. Each exposure has its own horizontal scale. Samples differ across models.}
+  \note{Compare the baseline and population-controlled point estimates within each outcome and exposure. The change combines a control change with a sample change. These intervals measure sampling uncertainty under the specified model, not uncertainty from omitted variables or selection.}
+\end{frame}
+
+\begin{frame}{Backup: what would strengthen the evidence?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \textbf{Reading the placebo}
+      \begin{itemize}
+        \item A clean zero would be reassuring, but would not prove identification.
+        \item The positive nursing association raises concern about broader local changes.
+        \item Indirect effects and demographic shifts make the placebo imperfect.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      \textbf{Proposed checks, not yet estimated}
+      \begin{itemize}
+        \item Baseline and controls on identical rows.
+        \item State-year effects and county trends.
+        \item Lags, influential counties, and state exclusions.
+        \item A design tied to plausibly exogenous policy or project timing.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{These are proposals, not completed robustness results. Any new design needs its own assumptions and sufficient source coverage. Simply adding fixed effects or a lag does not automatically solve selection or reverse causality.}
+\end{frame}
+
+\begin{frame}{Backup: fiscal analysis still to complete}
+  \begin{enumerate}
+    \item Choose and document the county-government revenue source and tax category.
+    \item Align fiscal years, county boundaries, and geographic identifiers.
+    \item Define dollar units, price adjustment, and the treatment of missing values.
+    \item Document the merge and report the available sample before estimation.
+    \item Estimate the agreed model and export its coefficient, clustered SE, and sample size.
+  \end{enumerate}
+  \vspace{4mm}
+  \alert{Tax-revenue coefficients, standard errors, and conclusions remain pending.}
+  \note{A tax-base measure, a tax-rate measure, and actual county receipts answer different questions. A county-level geographic total is not automatically county-government revenue. The data definition and incidence of the relevant taxes must be established before interpreting results.}
+\end{frame}
+
+\begin{frame}{Backup: construction and reproducibility}
+  \begin{itemize}
+    \item Original pipeline: clean solar records, aggregate to ZIP-year, map to county, then aggregate to county-year.
+    \item Retain 2010--2023 and attach employment, population, and nursing data with left joins.
+    \item Presentation scripts read the supplied final panel and reproduce the existing employment specifications.
+    \item The original solar file, source vintage, and intermediate panels are absent, limiting upstream verification.
+  \end{itemize}
+  \vspace{3mm}
+  \small Style follows Manab Prakash's example talk and \href{https://github.com/manab-prakash/template_project}{\emph{template\_project}}. Original reference files remain local.
+  \source{Sources: original analysis script and supplied merged panel. The slide build records input checksums, package versions, and estimation samples.}
+  \note{The presentation scripts never source the original full pipeline or overwrite the supplied input. Results reproduce the model expressions using the final panel. Statistical checks can confirm that reproduction, but cannot prove that the upstream source extraction was complete or correct.}
+\end{frame}
+
+\end{document}

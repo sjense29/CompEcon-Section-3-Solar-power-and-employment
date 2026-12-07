@@ -1,0 +1,4 @@
+Descriptives use the supplied merged panel, with no new filters or imputation.
+Solar measures are annual flows among observed county-years, not installed stocks.
+The balanced subset contains counties present in every year, 2010-2023.
+Input MD5: 605b4a56e20594d4e358fda028960527
