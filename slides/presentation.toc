@@ -1,5 +1,6 @@
 \beamer@sectionintoc {1}{Economic motivation}{3}{0}{1}
 \beamer@sectionintoc {2}{Data and descriptive evidence}{18}{0}{2}
 \beamer@sectionintoc {3}{Empirical approach}{23}{0}{3}
-\beamer@sectionintoc {4}{Employment results and fiscal work}{36}{0}{4}
-\beamer@sectionintoc {5}{Limitations and conclusions}{45}{0}{5}
+\beamer@sectionintoc {4}{Employment results}{36}{0}{4}
+\beamer@sectionintoc {5}{County tax revenue, regression results and robustness checks}{42}{0}{5}
+\beamer@sectionintoc {6}{Limitations and conclusions}{59}{0}{6}

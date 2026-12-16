@@ -68,14 +68,14 @@
   \vspace{3mm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.48\textwidth}
-      \visible<1->{\textbf{Employment channel}}
+      \visible<1->{\textbf{Employment}}
       \begin{itemize}
         \item<2-> Installing solar requires construction and electrical work
         \item<3-> Local employment depends on where contractors hire
       \end{itemize}
     \end{column}
     \begin{column}{.48\textwidth}
-      \visible<4->{\textbf{Fiscal channel}}
+      \visible<4->{\textbf{Tax Revenue}}
       \begin{itemize}
         \item<5-> Solar investment can add to the local tax base
         \item<6-> Tax rules and incentives determine what local governments collect
@@ -115,12 +115,12 @@
     Berkeley Lab & Recorded PV installations and DC capacity, aggregated from ZIP codes to county-year observations. \\[5pt]
     BLS QCEW & Annual average total employment, private construction (NAICS 23), and private electrical contractors (23821). \\[5pt]
     BEA CAINC1 & County population, line 2, measured in persons. \\[5pt]
-    BLS QCEW & Private nursing and residential care employment (NAICS 623), used as a placebo outcome. \\
+    BLS QCEW & Private nursing and residential care employment (NAICS 623), used as a placebo outcome. \\[5pt]
+    U.S. Census Bureau via \href{https://huggingface.co/datasets/civilytics/us-cog-finance}{\alert{Civilytics}} & Annual county government finance records, 2010--2024. Total tax revenue sums all tax items. Property tax revenue uses item T01. \\
     \bottomrule
   \end{tabular}
   \vspace{3mm}
-  \normalsize County FIPS and year link the sources. County-government tax data come from Census government finance records via Civilytics.
-
+  \par\small We link records by year and five-digit county FIPS code (two state digits plus three county digits).
   \note{Time: 80 seconds. Total employment includes all ownership types. The industry outcomes are private-sector employment. Electrical contractors cover an industry rather than electrician occupations or solar-specific jobs. The original solar input is absent, so its release and full coverage need confirmation. Sources: https://emp.lbl.gov/tracking-the-sun ; https://www.bls.gov/cew/overview.htm ; https://www.bea.gov/data/income-saving/personal-income-by-county .}
 \end{frame}
 
@@ -168,14 +168,14 @@
 
 % Main 7. Talk time: 85 seconds
 \begin{frame}{Solar installation trends}
-  \includegraphics[width=\textwidth]{figures/solar_trends.pdf}
-  \source{Source: supplied panel, 2010--2023. Solid: all observed county-years. Dashed: the same \BalancedCounties\ counties in every year. Annual flows, not cumulative stocks or national totals.}
-  \note{Time: 85 seconds. Both series rise over the period, though installations dip in 2017. The two panels measure different things: one counts systems and the other sums their nameplate capacity. The balanced subset reduces changes in county composition but is selected for continuous observation. It is a descriptive comparison and does not repair selection or identify a causal effect.}
+  \centering
+  \includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{../Tax_Revenue/Tax_Revenue_Results/01_solar_trends.png}
+  \note{Each point counts new installations in counties with matching tax records that year. The counties represented can change over time. These figures cover the matched sample only.}
 \end{frame}
 
 \section{Empirical approach}
 % Main 8. Talk time: 120 seconds
-\begin{frame}{Regression specification}
+\begin{frame}{Employment Regression}
   \begin{equation*}
     {\highlightterm{1}{Y_{ct}}}={\highlightterm{2}{\beta S_{ct}}}+{\highlightterm{3}{\gamma\,\mathrm{Population}_{ct}}}
        +{\highlightterm{4}{\alpha_c}}+{\highlightterm{5}{\lambda_t}}+{\highlightterm{6}{\varepsilon_{ct}}}
@@ -219,7 +219,7 @@
   \note{Time: 115 seconds. Imagine two counties in the same year, with different histories of solar growth. County effects remove persistent level differences. Year effects remove the common component of that year's employment movement. The coefficient uses residual variation after both sets of indicators are absorbed. In an unbalanced panel, simple one-pass double demeaning is not generally exact. Two-way fixed effects alone do not establish a treatment-control design or exogenous assignment.}
 \end{frame}
 
-\section{Employment results and fiscal work}
+\section{Employment results}
 % Main 10. Talk time: 100 seconds
 \begin{frame}{Employment and solar activity}
   \begin{center}\small\input{tables/baseline_main.tex}\end{center}
@@ -239,7 +239,7 @@
 \end{frame}
 
 % Main 12. Talk time: 90 seconds
-\begin{frame}{A comparison outcome: nursing employment}
+\begin{frame}{A Comparison of Nursing Industry}
   \begin{center}\small\input{tables/placebo_main.tex}\end{center}
   \vspace{4mm}
   \begin{itemize}
@@ -252,48 +252,137 @@
 \end{frame}
 
 % Main 13. Talk time: 50 seconds
-\begin{frame}{County tax revenue over time}
-  \begin{center}
-    \includegraphics[height=.72\textheight]{../Tax_Revenue/Tax_Revenue_Results/02_tax_revenue_trends.png}
-  \end{center}
-  \note{Average total and property tax revenue among matched county observations in each year. The composition of observed counties can change over time.}
+\section{County tax revenue, regression results and robustness checks}
+\begin{frame}{Tax revenue: how we cleaned and matched the data}
+  \small
+  \begin{enumerate}
+    \setlength{\itemsep}{3mm}
+    \item \textbf{Select county records.} We kept individual county governments' tax records and excluded aggregate totals to avoid double counting.
+    \item \textbf{Calculate annual revenue.} For each county and year, we summed reported tax items and tracked property taxes (T01) separately. We converted both measures from thousands of dollars to dollars.
+    \item \textbf{Check county identifiers.} We preserved leading zeros in five-digit FIPS codes and verified that each file had at most one record per county and year.
+    \item \textbf{Match the files.} We limited the tax data to 2010--2023 and kept only county FIPS and year pairs that appeared in both the tax and solar files.
+  \end{enumerate}
+  \note{The Census finance extract covers 2010 through 2024. We excluded 2024 to align with the solar panel. If all tax amounts were missing, we left total revenue missing. If a county did not report T01, we left property tax revenue missing. After matching, we checked missing values and counted observations with zero installations.}
 \end{frame}
-
-\begin{frame}{Tax revenue results with population included}
-  \begin{center}
-  \small\setlength{\tabcolsep}{6pt}
-  \begin{tabular}{lrr}
+\begin{frame}{Tax revenue: descriptive statistics}
+  \centering
+  Annual county government revenue in millions of dollars, 2010--2023\par
+  \medskip
+  {\small\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
     \toprule
-    Outcome & Per 100 installations & Per MW added \\
+    Revenue & $N$ & Mean & SD & Median & Min & Max \\
     \midrule
-    Total tax revenue & \$5,900,510$^{\dagger}$ & \$6,951,443$^{\dagger}$ \\
-    & (3,241,380) & (3,707,788) \\
-    \scriptsize $N$ & \scriptsize 5,368 & \scriptsize 5,368 \\[6pt]
-    Property tax revenue & \$5,377,080$^{\dagger}$ & \$6,172,601$^{\dagger}$ \\
-    & (2,856,240) & (3,328,118) \\
-    \scriptsize $N$ & \scriptsize 5,362 & \scriptsize 5,362 \\
+    Total tax & 5,680 & 176.46 & 524.69 & \alert{44.37} & 0.33 & 11,956.41 \\
+    Property tax & 5,674 & 123.40 & 432.29 & \alert{30.54} & 0.22 & 10,994.04 \\
     \bottomrule
-  \end{tabular}
-  \end{center}
-  \vspace{2mm}
-  {\scriptsize Separate regressions include population and county and year fixed effects \\
-  County-clustered standard errors in parentheses; $^{\dagger}p<.10$}
-  \note{Models 3 through 6 from the tax regression results. Installation coefficients and standard errors are multiplied by 100 to match the employment tables. The capacity models use MW added in the year. All four solar coefficients are significant at the 10 percent level, not the 5 percent level. The estimates are associations.}
+  \end{tabular}\par}
+  \bigskip
+  \begin{itemize}
+    \item A few counties collect a lot more in taxes. That pushes both averages up to about four times the median.
+    \item Six records were missing property tax data, so we used them only for total taxes.
+  \end{itemize}
+  \note{Each observation represents one county in one year in the matched solar and tax panel. SD is the sample standard deviation. These summaries use all available revenue observations before regression sample restrictions.}
 \end{frame}
 
-\begin{frame}{Tax revenue estimates across samples}
-  \begin{center}
-    \includegraphics[height=.72\textheight]{../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png}
-  \end{center}
-  \note{The original sample estimates are models 3 and 4. Restricted models 11 and 12 exclude San Diego, Maricopa, Riverside, and Los Angeles counties. All models include population and county and year fixed effects; intervals are 95 percent confidence intervals with county-clustered standard errors.}
+\begin{frame}{Tax revenue: regression methodology}
+  \small
+  \textbf{Do counties collect more tax revenue in years with more solar installations?}
+  \newcommand{\taxrhs}{\beta_0 + {\highlightterm{2}{\beta S_{ct}}} + {\highlightterm{3}{\gamma\,\mathrm{Population}_{ct}}} + {\highlightterm{4}{\alpha_c}} + {\highlightterm{5}{\lambda_t}} + {\highlightterm{6}{\varepsilon_{ct}}}}
+  \begin{align*}
+    {\highlightterm{1}{\mathrm{TotalTax}_{ct}}} &= \taxrhs\\
+    {\highlightterm{1}{\mathrm{PropertyTax}_{ct}}} &= \taxrhs
+  \end{align*}
+  \begin{itemize}
+    \item<1->[{\highlightterm{1}{\usebeamertemplate{itemize item}}}] \highlightterm{1}{We look at total tax revenue and property tax revenue separately.}
+    \item<2->[{\highlightterm{2}{\usebeamertemplate{itemize item}}}] \highlightterm{2}{$S_{ct}$ counts new solar installations in county $c$ in year $t$.}
+    \item<3->[{\highlightterm{3}{\usebeamertemplate{itemize item}}}] \highlightterm{3}{We account for changes in the county's population.}
+    \item<4->[{\highlightterm{4}{\usebeamertemplate{itemize item}}}] \highlightterm{4}{County fixed effects ($\alpha_c$) let us compare each county to itself over time.}
+    \item<5->[{\highlightterm{5}{\usebeamertemplate{itemize item}}}] \highlightterm{5}{Year fixed effects ($\lambda_t$) account for changes shared by all counties in a year.}
+    \item<6->[{\highlightterm{6}{\usebeamertemplate{itemize item}}}] \highlightterm{6}{$\varepsilon_{ct}$ is what the model can't explain. We cluster standard errors by county because errors can be related across years.}
+  \end{itemize}
+  \note{We sum county government tax items for total revenue and use item T01 for property taxes. Both files retain leading zeros in FIPS codes. Each county-year appears once per file before matching. We estimate the equations separately so each coefficient can differ by outcome. The error term captures unexplained variation.}
 \end{frame}
+
+\begin{frame}{Tax revenue: county revenue trends}
+  \centering
+  \includegraphics[width=\linewidth,height=.81\textheight,keepaspectratio]{../Tax_Revenue/Tax_Revenue_Results/02_tax_revenue_trends.png}
+  \note{The trends are descriptive. The mix of counties reporting revenue can vary by year.}
+\end{frame}
+
+\begin{frame}{Tax revenue: main regression results}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.55\textwidth}
+      \includegraphics[width=\linewidth]{../Tax_Revenue/Tax_Revenue_Results/06_main_regressions.png}
+    \end{column}
+    \begin{column}{.42\textwidth}
+      \centering
+      \medskip
+      \textbf{Per additional solar installation}\par
+      \begin{tabular}{@{}lr@{}}
+        Total tax (3) & \alert{\textbf{+\$59,005}}\\
+        Property tax (4) & \alert{\textbf{+\$53,771}}
+      \end{tabular}\par
+      \medskip
+      \small Both estimates are significant at 10\% with population controls and county and year fixed effects.
+    \end{column}
+  \end{columns}
+  \vspace{2mm}
+  \centering\small Three of four log models show no statistically significant association with solar activity.
+  \note{Odd columns report total tax revenue and even columns report property tax revenue. Columns 3 and 4 compare years within a county while controlling for population and shared annual shocks. Neither log installation coefficient is significant.}
+\end{frame}
+
+\begin{frame}{Tax revenue: robustness checks}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.37\textwidth}
+      \includegraphics[width=\linewidth,height=.84\textheight,keepaspectratio]{../Tax_Revenue/Tax_Revenue_Results/08_robustness_regressions.png}
+    \end{column}
+    \begin{column}{.60\textwidth}
+      \centering
+      \small
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Per installation & Full sample & Restricted\\
+        \midrule
+        Total tax (1) & \$59,005 & \alert{+\$31,714}\\
+        Property tax (2) & \$53,771 & \alert{+\$29,087}\\
+        \bottomrule
+      \end{tabular}\par
+      \medskip
+      \raggedright
+      We excluded four counties with unusually large solar markets to test whether they drove the link between solar installations and tax revenue.\par
+      \medskip
+      Both estimates fell by nearly half but remained positive ($p<.001$).\par
+    \end{column}
+  \end{columns}
+  \note{We exclude San Diego, Maricopa, Riverside and Los Angeles counties and keep the same population control and county and year fixed effects. Solar development may strengthen the county tax base, but the size of the association depends on which counties we include.}
+\end{frame}
+\begin{frame}{Tax revenue: how much do large solar markets matter?}
+  \centering
+  \includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png}\par
+  \smallskip
+  \small Both estimates fall by about 46\% when we exclude the four large solar markets.
+  \note{The intervals show uncertainty around each estimate. The comparison illustrates sensitivity to the sample of counties.}
+\end{frame}
+\begin{frame}{Tax revenue: limitations}
+  \small
+  \begin{itemize}[<+->]
+    \setlength{\itemsep}{3mm}
+    \item \textbf{Tax incentives.} Tax breaks for solar projects may reduce the revenue counties collect from new installations.
+    \item \textbf{Different tax policies.} States and counties set different tax rates and assess property differently. Changes in these rules over time can complicate comparisons.
+    \item \textbf{Time lags.} Counties may see higher revenue several years after installation. Our models compare installations and revenue in the same year.
+    \item \textbf{Reverse causality.} Counties with higher tax revenue may already have more resources to invest in solar development.
+  \end{itemize}
+  \note{County fixed effects account for stable differences in local tax policy. Year fixed effects account for common annual shocks. Neither fully captures policy changes specific to individual counties or establishes which way causality runs.}
+\end{frame}
+
 \section{Limitations and conclusions}
 % Main 14. Talk time: 80 seconds
-\begin{frame}{Identification problems and limitations}
+\begin{frame}{Employment: identification problems and limitations}
   \begin{itemize}
-    \item<3-> \textbf{Selection:} incomplete solar coverage and missing employment change the sample
-    \item<4-> \textbf{Measurement:} ZIP-to-county assignment and broad industry outcomes blur local solar hiring
-    \item<5-> \textbf{Timing and spillovers:} annual contemporaneous models may miss construction timing and work across county lines
+    \item<1-> \textbf{Selection:} incomplete solar coverage and missing employment change the sample
+    \item<2-> \textbf{Measurement:} ZIP-to-county assignment and broad industry outcomes blur local solar hiring
+    \item<3-> \textbf{Timing and spillovers:} annual contemporaneous models may miss construction timing and work across county lines
   \end{itemize}
   \vspace{3mm}
 
@@ -332,7 +421,7 @@
 \setcounter{framenumber}{0}
 \setbeamertemplate{footline}{\hfill\textcolor{academicgray}{\scriptsize A\insertframenumber/8}\hspace{3mm}\vspace{2mm}}
 
-\begin{frame}{Backup for Q\&A}
+\begin{frame}{Appendix for Q\&A}
   \begin{center}\large Questions and discussion\end{center}
   \vspace{4mm}
   \begin{tabular}{ll}
