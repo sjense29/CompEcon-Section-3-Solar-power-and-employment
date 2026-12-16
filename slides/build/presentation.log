@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.10)  16 DEC 2026 14:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.10)  16 DEC 2026 14:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1079,31 +1079,31 @@ Package pdftex.def Info: figures/solar_trends.pdf  used on input line 174.
 
 ] (tables/placebo_main.tex) [41
 
-] [42
-
 ]
-<../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png, id=279, 722.
-7pt x 433.62pt>
-File: ../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png Graphic 
-file (type png)
-<use ../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png>
-Package pdftex.def Info: ../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comp
-arison.png  used on input line 298.
-(pdftex.def)             Requested size: 229.44202pt x 137.66289pt.
- [43
-
- <../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png>]
-<../Tax_Revenue/Tax_Revenue_Results/02_tax_revenue_trends.png, id=287, 722.7pt 
+<../Tax_Revenue/Tax_Revenue_Results/02_tax_revenue_trends.png, id=272, 722.7pt 
 x 433.62pt>
 File: ../Tax_Revenue/Tax_Revenue_Results/02_tax_revenue_trends.png Graphic file
  (type png)
 <use ../Tax_Revenue/Tax_Revenue_Results/02_tax_revenue_trends.png>
 Package pdftex.def Info: ../Tax_Revenue/Tax_Revenue_Results/02_tax_revenue_tren
-ds.png  used on input line 305.
+ds.png  used on input line 260.
+(pdftex.def)             Requested size: 286.06436pt x 171.63695pt.
+ [42
+
+ <../Tax_Revenue/Tax_Revenue_Results/02_tax_revenue_trends.png>] [43
+
+]
+<../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png, id=287, 722.
+7pt x 433.62pt>
+File: ../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png Graphic 
+file (type png)
+<use ../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png>
+Package pdftex.def Info: ../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comp
+arison.png  used on input line 289.
 (pdftex.def)             Requested size: 286.06436pt x 171.63695pt.
  [44
 
- <../Tax_Revenue/Tax_Revenue_Results/02_tax_revenue_trends.png>] [45
+ <../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png>] [45
 
 ] [46
 
@@ -1132,7 +1132,7 @@ ds.png  used on input line 305.
 <figures/sample_coverage.pdf, id=360, 722.7pt x 289.08pt>
 File: figures/sample_coverage.pdf Graphic file (type pdf)
 <use figures/sample_coverage.pdf>
-Package pdftex.def Info: figures/sample_coverage.pdf  used on input line 379.
+Package pdftex.def Info: figures/sample_coverage.pdf  used on input line 363.
 (pdftex.def)             Requested size: 409.7197pt x 163.88628pt.
  [57
 
@@ -1140,8 +1140,8 @@ Package pdftex.def Info: figures/sample_coverage.pdf  used on input line 379.
 <figures/state_installations.pdf, id=372, 650.43pt x 289.08pt>
 File: figures/state_installations.pdf Graphic file (type pdf)
 <use figures/state_installations.pdf>
-Package pdftex.def Info: figures/state_installations.pdf  used on input line 38
-6.
+Package pdftex.def Info: figures/state_installations.pdf  used on input line 37
+0.
 (pdftex.def)             Requested size: 360.55533pt x 160.25162pt.
  [58
 
@@ -1159,7 +1159,7 @@ Package pdftex.def Info: figures/state_installations.pdf  used on input line 38
 File: figures/coefficient_comparison.pdf Graphic file (type pdf)
 <use figures/coefficient_comparison.pdf>
 Package pdftex.def Info: figures/coefficient_comparison.pdf  used on input line
- 410.
+ 394.
 (pdftex.def)             Requested size: 409.7197pt x 179.81966pt.
  [62
 
@@ -1182,10 +1182,10 @@ Package rerunfilecheck Info: File `presentation.out' has not changed.
 (rerunfilecheck)             Checksum: 21D0119E4877DAC7FE712D9E80D4F4E1;964.
  ) 
 Here is how much of TeX's memory you used:
- 22125 strings out of 467871
- 433518 string characters out of 5418375
+ 22127 strings out of 467871
+ 433534 string characters out of 5418375
  806039 words of memory out of 5000000
- 50376 multiletter control sequences out of 15000+600000
+ 50378 multiletter control sequences out of 15000+600000
  640793 words of font info for 87 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,11n,123p,520b,728s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1206,7 +1206,7 @@ blic/amsfonts/cm/cmsy6.pfb><C:/Users/klthe/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/klthe/AppData/Local/Programs/MiKTe
 X/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
 Output written on C:\Users\klthe\MyFolder\CompEcon-Section-3-Solar-power-and-em
-ployment\slides\build\presentation.pdf (62 pages, 558302 bytes).
+ployment\slides\build\presentation.pdf (62 pages, 555940 bytes).
 PDF statistics:
  502 PDF objects out of 1000 (max. 8388607)
  131 named destinations out of 1000 (max. 500000)

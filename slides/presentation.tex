@@ -252,56 +252,40 @@
 \end{frame}
 
 % Main 13. Talk time: 50 seconds
-\begin{frame}{Tax revenue regressions}
-  \begin{center}
-  \small
-  \setlength{\tabcolsep}{5pt}
-  \begin{tabular}{lrrrr}
-    \toprule
-    & \multicolumn{2}{c}{Full sample} & \multicolumn{2}{c}{Restricted sample} \\
-    & Total tax & Property tax & Total tax & Property tax \\
-    \midrule
-    Installations & 59,005.1$^{\dagger}$ & 53,770.8$^{\dagger}$ & 31,713.7$^{***}$ & 29,086.8$^{***}$ \\
-    & (32,413.8) & (28,562.4) & (7,935.0) & (6,330.6) \\[3pt]
-    Population & $-1,043.7$ & $-1,127.7$ & 1,153.0$^{***}$ & 880.1$^{***}$ \\
-    & (1,384.0) & (1,288.9) & (321.9) & (172.7) \\
-    \midrule
-    Observations & 5,368 & 5,362 & 5,312 & 5,306 \\
-    County and year FE & Yes & Yes & Yes & Yes \\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \scriptsize Revenue in dollars; county-clustered standard errors in parentheses
-  \quad $^{\dagger}p<.10$, $^{***}p<.001$ \\
-  Restricted sample excludes San Diego, Maricopa, Riverside, and Los Angeles counties
-  \note{Models 3, 4, 11 and 12 from regression_results.csv. Each installation coefficient is the estimated change in annual tax revenue associated with one additional installation. Restricted models omit four large counties.}
-\end{frame}
-\begin{frame}{Solar installations and county tax revenue}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.43\textwidth}
-      \small
-      Population-controlled estimates per additional installation:
-      \begin{itemize}
-        \item Total tax revenue: \$59,005 (SE \$32,414)
-        \item Property tax revenue: \$53,771 (SE \$28,562)
-      \end{itemize}
-      County and year fixed effects; standard errors clustered by county
-      \vspace{2mm}
-
-      \scriptsize Both estimates are significant at the 10\% level; the restricted sample excludes four large counties
-    \end{column}
-    \begin{column}{.56\textwidth}
-      \includegraphics[width=\textwidth]{../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png}
-    \end{column}
-  \end{columns}
-  \note{Models 3 and 4 include population. The graph compares these estimates with models 11 and 12, excluding San Diego, Maricopa, Riverside, and Los Angeles counties. The full-sample estimates are significant at 10 percent, not 5 percent. Estimated associations do not establish a causal tax effect.}
-\end{frame}
-
 \begin{frame}{County tax revenue over time}
   \begin{center}
     \includegraphics[height=.72\textheight]{../Tax_Revenue/Tax_Revenue_Results/02_tax_revenue_trends.png}
   \end{center}
   \note{Average total and property tax revenue among matched county observations in each year. The composition of observed counties can change over time.}
+\end{frame}
+
+\begin{frame}{Tax revenue results with population included}
+  \begin{center}
+  \small\setlength{\tabcolsep}{6pt}
+  \begin{tabular}{lrr}
+    \toprule
+    Outcome & Per 100 installations & Per MW added \\
+    \midrule
+    Total tax revenue & \$5,900,510$^{\dagger}$ & \$6,951,443$^{\dagger}$ \\
+    & (3,241,380) & (3,707,788) \\
+    \scriptsize $N$ & \scriptsize 5,368 & \scriptsize 5,368 \\[6pt]
+    Property tax revenue & \$5,377,080$^{\dagger}$ & \$6,172,601$^{\dagger}$ \\
+    & (2,856,240) & (3,328,118) \\
+    \scriptsize $N$ & \scriptsize 5,362 & \scriptsize 5,362 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{2mm}
+  {\scriptsize Separate regressions include population and county and year fixed effects \\
+  County-clustered standard errors in parentheses; $^{\dagger}p<.10$}
+  \note{Models 3 through 6 from the tax regression results. Installation coefficients and standard errors are multiplied by 100 to match the employment tables. The capacity models use MW added in the year. All four solar coefficients are significant at the 10 percent level, not the 5 percent level. The estimates are associations.}
+\end{frame}
+
+\begin{frame}{Tax revenue estimates across samples}
+  \begin{center}
+    \includegraphics[height=.72\textheight]{../Tax_Revenue/Tax_Revenue_Results/05_coefficient_comparison.png}
+  \end{center}
+  \note{The original sample estimates are models 3 and 4. Restricted models 11 and 12 exclude San Diego, Maricopa, Riverside, and Los Angeles counties. All models include population and county and year fixed effects; intervals are 95 percent confidence intervals with county-clustered standard errors.}
 \end{frame}
 \section{Limitations and conclusions}
 % Main 14. Talk time: 80 seconds

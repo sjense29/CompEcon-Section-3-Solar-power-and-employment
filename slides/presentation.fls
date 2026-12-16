@@ -422,6 +422,13 @@ INPUT tables\placebo_main.tex
 INPUT .\tables\placebo_main.tex
 INPUT .\tables\placebo_main.tex
 INPUT tables\placebo_main.tex
+INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
+INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
+INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
+INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
+INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
+INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
+INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
 INPUT C:\Users\klthe\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\tcss1000.tfm
 INPUT ..\Tax_Revenue\Tax_Revenue_Results\05_coefficient_comparison.png
 INPUT ..\Tax_Revenue\Tax_Revenue_Results\05_coefficient_comparison.png
@@ -430,13 +437,6 @@ INPUT ..\Tax_Revenue\Tax_Revenue_Results\05_coefficient_comparison.png
 INPUT ..\Tax_Revenue\Tax_Revenue_Results\05_coefficient_comparison.png
 INPUT ..\Tax_Revenue\Tax_Revenue_Results\05_coefficient_comparison.png
 INPUT ..\Tax_Revenue\Tax_Revenue_Results\05_coefficient_comparison.png
-INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
-INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
-INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
-INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
-INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
-INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
-INPUT ..\Tax_Revenue\Tax_Revenue_Results\02_tax_revenue_trends.png
 INPUT C:\Users\klthe\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmtt10.tfm
 INPUT .\tables\missingness.tex
 INPUT .\tables\missingness.tex
