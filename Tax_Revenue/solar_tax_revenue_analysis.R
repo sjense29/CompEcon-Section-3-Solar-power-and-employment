@@ -2,23 +2,25 @@
 # Study Period: 2010-2023
 
 # Install packages if needed
-# install.packages(c("data.table", "fixest"))
+# install.packages(c("data.table", "fixest", "ggplot2", "scales"))
 
 library(data.table)
 library(fixest)
+library(ggplot2)
 
 # Import solar dataset
 solar <- fread(
-  file.choose(),
+  "Full_Employment_Dataset.csv",
   colClasses = list(character = "county_fips")
 )
 
 # Import tax revenue dataset
 tax <- fread(
-  file.choose(),
+  "Tax_Revenue/county_tax_revenue.csv",
   colClasses = list(character = "FIPS")
 )
 
+# Verify dataset dimensions
 dim(solar)
 dim(tax)
 
@@ -134,10 +136,6 @@ sum(is.na(final_panel$installations))
 
 # Check available variables
 names(final_panel)
-
-# Load packages
-library(data.table)
-library(fixest)
 
 # Model 1: Solar installations and total tax revenue
 model1 <- feols(
@@ -326,11 +324,6 @@ model12 <- feols(
 # Compare original and restricted models
 
 etable(model3, model11, model4, model12)
-
-# Install graphing package if needed
-install.packages("ggplot2")
-
-library(ggplot2)
 
 # Total recorded solar installations by year
 solar_trend <- final_panel[
