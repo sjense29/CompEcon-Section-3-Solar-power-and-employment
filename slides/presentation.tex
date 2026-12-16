@@ -316,7 +316,7 @@
 \makeatletter\immediate\write\@auxout{\string\gdef\string\mainframecount{\number\value{framenumber}}}\makeatother
 \appendix
 \setcounter{framenumber}{0}
-\setbeamertemplate{footline}{\hfill\textcolor{academicgray}{\scriptsize A\insertframenumber/11}\hspace{3mm}\vspace{2mm}}
+\setbeamertemplate{footline}{\hfill\textcolor{academicgray}{\scriptsize A\insertframenumber/8}\hspace{3mm}\vspace{2mm}}
 
 \begin{frame}{Backup for Q\&A}
   \begin{center}\large Questions and discussion\end{center}
@@ -326,9 +326,6 @@
     A3--A4 & County coverage and geographic concentration \\[3pt]
     A5--A7 & Full employment regression tables \\[3pt]
     A8 & Coefficient comparison with 95\% intervals \\[3pt]
-    A9 & Placebo interpretation and proposed checks \\[3pt]
-    A10 & Fiscal analysis still to complete \\[3pt]
-    A11 & Construction, reproducibility, and source limits
   \end{tabular}
   \note{Q\&A: allow ten minutes. Choose the relevant backup slide rather than presenting every appendix in sequence.}
 \end{frame}
@@ -380,55 +377,6 @@
   \includegraphics[width=\textwidth]{figures/coefficient_comparison.pdf}
   \source{Points are OLS estimates and lines are 95\% confidence intervals using county-clustered standard errors. Each exposure has its own horizontal scale. Samples differ across models.}
   \note{Compare the baseline and population-controlled point estimates within each outcome and exposure. The change combines a control change with a sample change. These intervals measure sampling uncertainty under the specified model, not uncertainty from omitted variables or selection.}
-\end{frame}
-
-\begin{frame}{Backup: what would strengthen the evidence?}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.47\textwidth}
-      \textbf{Reading the placebo}
-      \begin{itemize}
-        \item A clean zero would be reassuring, but would not prove identification
-        \item The positive nursing association raises concern about broader local changes
-        \item Indirect effects and demographic shifts make the placebo imperfect
-      \end{itemize}
-    \end{column}
-    \begin{column}{.49\textwidth}
-      \textbf{Proposed checks, not yet estimated}
-      \begin{itemize}
-        \item Baseline and controls on identical rows
-        \item State-year effects and county trends
-        \item Lags, influential counties, and state exclusions
-        \item A design tied to plausibly exogenous policy or project timing
-      \end{itemize}
-    \end{column}
-  \end{columns}
-  \note{These are proposals, not completed robustness results. Any new design needs its own assumptions and sufficient source coverage. Simply adding fixed effects or a lag does not automatically solve selection or reverse causality.}
-\end{frame}
-
-\begin{frame}{Backup: fiscal analysis still to complete}
-  \begin{enumerate}
-    \item Choose and document the county-government revenue source and tax category
-    \item Align fiscal years, county boundaries, and geographic identifiers
-    \item Define dollar units, price adjustment, and the treatment of missing values
-    \item Document the merge and report the available sample before estimation
-    \item Estimate the agreed model and export its coefficient, clustered SE, and sample size
-  \end{enumerate}
-  \vspace{4mm}
-  \alert{Tax-revenue coefficients, standard errors, and conclusions remain pending.}
-  \note{A tax-base measure, a tax-rate measure, and actual county receipts answer different questions. A county-level geographic total is not automatically county-government revenue. The data definition and incidence of the relevant taxes must be established before interpreting results.}
-\end{frame}
-
-\begin{frame}{Backup: construction and reproducibility}
-  \begin{itemize}
-    \item Original pipeline: clean solar records, aggregate to ZIP-year, map to county, then aggregate to county-year
-    \item Retain 2010--2023 and attach employment, population, and nursing data with left joins
-    \item Presentation scripts read the supplied final panel and reproduce the existing employment specifications
-    \item The original solar file, source vintage, and intermediate panels are absent, limiting upstream verification
-  \end{itemize}
-  \vspace{3mm}
-  \small Style follows Manab Prakash's example talk and \href{https://github.com/manab-prakash/template_project}{\emph{template\_project}}. Original reference files remain local.
-  \source{Sources: original analysis script and supplied merged panel. The slide build records input checksums, package versions, and estimation samples.}
-  \note{The presentation scripts never source the original full pipeline or overwrite the supplied input. Results reproduce the model expressions using the final panel. Statistical checks can confirm that reproduction, but cannot prove that the upstream source extraction was complete or correct.}
 \end{frame}
 
 \end{document}
