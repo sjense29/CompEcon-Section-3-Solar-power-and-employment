@@ -1,0 +1,33 @@
+fixest version: 0.14.2
+Input MD5: 605b4a56e20594d4e358fda028960527
+Source specifications: original R script Parts 4, 7 and 9.
+Unweighted OLS; county and year FE; county-clustered standard errors.
+Missing outcome/control observations omitted separately per model.
+Singleton fixed-effect groups removed by fixest (perfect_fit default).
+Main tables rescale installation coefficients to 100 installations.
+Tax-revenue analysis is pending and is not estimated by these scripts.
+R version 4.5.2 (2025-10-31)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.2
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: America/Denver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base
+
+other attached packages:
+[1] fixest_0.14.2
+
+loaded via a namespace (and not attached):
+ [1] zoo_1.9-1           compiler_4.5.2      sandwich_3.1-3
+ [4] tools_4.5.2         dreamerr_1.5.0      Rcpp_1.1.2
+ [7] nlme_3.1-168        grid_4.5.2          Formula_1.2-6
+[10] numDeriv_2016.8-1.1 stringmagic_1.3.0   lattice_0.22-7

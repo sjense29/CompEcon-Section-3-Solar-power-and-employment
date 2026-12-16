@@ -1,0 +1,5 @@
+\beamer@sectionintoc {1}{Economic motivation}{3}{0}{1}
+\beamer@sectionintoc {2}{Data and descriptive evidence}{18}{0}{2}
+\beamer@sectionintoc {3}{Empirical approach}{23}{0}{3}
+\beamer@sectionintoc {4}{Employment results and fiscal work}{36}{0}{4}
+\beamer@sectionintoc {5}{Limitations and conclusions}{44}{0}{5}
